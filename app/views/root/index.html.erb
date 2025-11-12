@@ -1,0 +1,12 @@
+<main class="root">
+  <h1>GitHubでログイン</h1>
+
+  <% if session[:user].present? %>
+    <p>ログイン中</p>
+    <p>ログイン情報: <%= session[:user].inspect %></p>
+    <%= button_to "ログアウト", sessions_path, method: :delete, class: "logout-button" %>
+  <% else %>
+    <%= button_to "GitHubでサインイン", "/auth/github", method: :post, class: "login-button" %>
+  <% end %>
+</main>
+
