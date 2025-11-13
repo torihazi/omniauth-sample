@@ -1,12 +1,14 @@
 <main class="root">
-  <h1>GitHubでログイン</h1>
 
-  <% if session[:user].present? %>
+<% if session[:user].present? %>
+    <h1><%= session[:user].keys.first.capitalize %>でログイン</h1>
     <p>ログイン中</p>
-    <p>ログイン情報: <%= session[:user].inspect %></p>
+    <p>ログイン情報: <%= current_provider_info.inspect %></p>
     <%= button_to "ログアウト", sessions_path, method: :delete, class: "logout-button" %>
   <% else %>
+    <h1>OAuth認証を行ってください</h1>
     <%= button_to "GitHubでサインイン", "/auth/github", method: :post, class: "login-button" %>
+    <%= button_to "Googleでサインイン", "/auth/google", method: :post, class: "login-button" %>
   <% end %>
 </main>
 

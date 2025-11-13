@@ -2,13 +2,14 @@ class SessionsController < ApplicationController
     def create
         auth_hash = request.env['omniauth.auth']
 
-        Rails.logger.info "auth_hash: #{auth_hash.inspect}"
-
         session[:user] = {
-            provider: auth_hash['provider'],
-            uid: auth_hash['uid'],
-            info: auth_hash['info']
+            auth_hash['provider'] => {
+                uid: auth_hash['uid'],
+                info: auth_hash['info']
+            }
         }
+
+        Rails.logger.info "session[:user]: #{session[:user].inspect}"
 
         redirect_to root_path, notice: 'ログインしました'
     end
