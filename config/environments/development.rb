@@ -69,4 +69,6 @@ Rails.application.configure do
 
   config.github_client_id = ENV['GITHUB_CLIENT_ID']
   config.github_client_secret = ENV['GITHUB_CLIENT_SECRET']
+  config.google_client_id = ENV['GOOGLE_CLIENT_ID']
+  config.google_client_secret = ENV['GOOGLE_CLIENT_SECRET']
 end
