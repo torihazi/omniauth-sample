@@ -14,7 +14,7 @@ class ApplicationController < ActionController::Base
   end
 
   def render_validation_error(exception)
-    Rails.logger.error "Validation error: #{exception.model.errors.full_messages.join(", ")}"
+    Rails.logger.error "Validation error: from #{exception.model.class.name}: #{exception.model.errors.full_messages.join(", ")}"
 
     respond_to do |format|
       format.html { redirect_to root_path, alert: "認証に失敗しました。お手数ですが、再度認証を行ってください。" }
