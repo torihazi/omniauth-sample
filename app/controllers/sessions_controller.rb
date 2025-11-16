@@ -9,7 +9,7 @@ class SessionsController < ApplicationController
             }
         }
 
-        Rails.logger.info "session[:user]: #{session[:user].inspect}"
+        Rails.logger.info "auth_hash: #{auth_hash.inspect}"
 
         redirect_to root_path, notice: 'ログインしました'
     end
