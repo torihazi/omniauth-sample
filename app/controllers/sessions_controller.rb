@@ -2,10 +2,15 @@ class SessionsController < ApplicationController
     def create
         auth_hash = request.env['omniauth.auth']
 
+        info = auth_hash['info']
+        credentials = auth_hash.dig('credentials')
+
         session[:user] = {
             auth_hash['provider'] => {
                 uid: auth_hash['uid'],
-                info: auth_hash['info']
+                info: info,
+                token: credentials&.dig('token'),
+                refresh_token: credentials&.dig('refresh_token')
             }
         }
 
