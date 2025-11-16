@@ -19,5 +19,6 @@ ActiveRecord::Schema[7.2].define(version: 2025_11_16_052039) do
     t.string "refresh_token", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["provider", "uid"], name: "index_users_on_provider_and_uid", unique: true
   end
 end

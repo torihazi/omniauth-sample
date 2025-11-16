@@ -7,6 +7,9 @@ class CreateUser < ActiveRecord::Migration[7.2]
       t.string :email, null: false
       t.string :refresh_token, null: false
       t.timestamps
+
     end
+    
+    add_index :users, [:provider, :uid], unique: true
   end
 end
