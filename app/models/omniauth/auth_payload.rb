@@ -15,5 +15,20 @@ module Omniauth
       self.email = raw.dig("info", "email")
       self.refresh_token = raw.dig("credentials", "refresh_token")
     end
+
+    def ensure_valid!
+      raise ActiveModel::ValidationError, self unless valid?
+      self
+    end
+
+    def to_h
+      {
+        provider: provider,
+        uid: uid,
+        name: name,
+        email: email,
+        refresh_token: refresh_token
+      }
+    end
   end
 end
