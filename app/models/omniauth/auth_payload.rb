@@ -1,6 +1,7 @@
 module Omniauth
   class AuthPayload
     include ActiveModel::Model
+    attr_accessor :provider, :uid, :name, :email, :refresh_token
 
     validates :provider, presence: true
     validates :uid, presence: true

@@ -1,21 +1,9 @@
 class SessionsController < ApplicationController
     def create
         auth_hash = request.env['omniauth.auth']
-
-        info = auth_hash['info']
-        credentials = auth_hash.dig('credentials')
-
-        session[:user] = {
-            auth_hash['provider'] => {
-                uid: auth_hash['uid'],
-                info: info,
-                token: credentials&.dig('token'),
-                refresh_token: credentials&.dig('refresh_token')
-            }
-        }
-
-        Rails.logger.info "auth_hash: #{auth_hash.inspect}"
-
+        auth_payload = Omniauth::AuthPayload.new(auth_hash).ensure_valid!
+        user = User.from_omniauth!(auth_payload.to_h)
+        session[:user_id] = user.id
         redirect_to root_path, notice: 'ログインしました'
     end
 
