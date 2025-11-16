@@ -1,11 +1,9 @@
 <main class="root">
 
-<% if session[:user].present? %>
-    <h1><%= session[:user].keys.first.capitalize %>でログイン</h1>
+<% if logged_in? %>
+    <h1><%= current_user.provider.capitalize %>でログイン</h1>
     <p>ログイン中</p>
-    <p>ログイン情報: <%= current_provider_info.inspect %></p>
-    <p>token あるか: <%= has_token? %></p>
-    <p>refresh_token あるか: <%= has_refresh_token? %></p>
+    <p>ユーザ名: <%= current_user.name %></p>
     <%= button_to "ログアウト", sessions_path, method: :delete, class: "logout-button" %>
   <% else %>
     <h1>OAuth認証を行ってください</h1>
