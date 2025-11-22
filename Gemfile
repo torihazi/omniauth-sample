@@ -32,6 +32,8 @@ gem "omniauth-google-oauth2"
 gem "omniauth-rails_csrf_protection"
 gem "dotenv-rails"
 
+gem "google-apis-drive_v3"
+
 gem "rails-i18n"
 
 group :development, :test do
